@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visualization 2 (D3)</title>
+
+  <!--
+    This wrapper exists so your D3.js can render into a clean page.
+    Then index.html embeds it via iframe (so all visuals behave consistently).
+  -->
+  <style>
+    html,body{ margin:0; padding:0; background:#ffffff; }
+    #vis2{ display:flex; justify-content:center; align-items:center; padding:10px; }
+  </style>
+  <style>
+  /* Force a readable theme for embedded visualization pages */
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff !important;
+    color: #111827 !important; /* near-black */
+    font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+  }
+
+  /* Make common UI controls readable (radio labels, slider text, etc.) */
+  label, span, p, div, text {
+    color: #111827 !important;
+  }
+
+  input, select, button, option {
+    color: #111827 !important;
+  }
+
+  /* If a library uses a "dark theme" class, neutralize it */
+  .dark, [data-theme="dark"] {
+    color: #111827 !important;
+    background: #ffffff !important;
+  }
+</style>
+
+</head>
+<body>
+  <!-- D3 should render into this -->
+  <div id="vis2"></div>
+
+  <!-- D3 library -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+
+  <!-- Your existing D3 script -->
+  <script src="D3.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@5.8.0"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+<style>
+  /* -------------------------------------------------------
+     PAGE BASE
+     - No default margins
+     - Add padding so the viz isn't flush to iframe edges
+     - Force a light background so black UI text is readable
+  -------------------------------------------------------- */
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #111827;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont,
+                 "SF Pro Text", "Segoe UI", sans-serif;
+  }
+
+  /* This is the *key* centering/padding wrapper behavior */
+  body {
+    padding: 24px;                  /* <- change this if you want more/less breathing room */
+    box-sizing: border-box;
+  }
+
+  /* -------------------------------------------------------
+     CENTER THE EMBEDDED CHART
+     - Make the vega-embed container act like a centered frame
+     - Constrain max width so it doesn't stretch awkwardly
+  -------------------------------------------------------- */
+  .vega-embed {
+    width: 100%;
+    max-width: 1200px;              /* <- change this to control how wide the viz can be */
+    margin: 0 auto;                 /* centers the entire embed block in the iframe */
+    display: flex;
+    flex-direction: column;
+    align-items: center;            /* centers internal chart + bindings */
+  }
+
+  /* Vega sometimes nests an internal div that can align oddly */
+  .vega-embed > div {
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Make the rendered SVG/canvas center within its container */
+  .vega-embed canvas,
+  .vega-embed svg {
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* -------------------------------------------------------
+     BINDINGS / CONTROLS (slider, radio, select)
+     - Your screenshot indicates white text became invisible on white background,
+       so force UI text to black.
+  -------------------------------------------------------- */
+  .vega-bind label {
+    color: #111827;                 /* <- black text */
+    font-size: 14px;
+    font-family: inherit;
+  }
+
+  /* Force common form control text to black as well */
+  .vega-bind select,
+  .vega-bind option,
+  .vega-bind input,
+  .vega-bind button {
+    color: #111827;
+  }
+
+  /* Slider accent color to match site (keeps your nice theme touch) */
+  .vega-bind input[type="range"] {
+    accent-color: #38bdf8;
+  }
+
+  /* Lay out slider + checkbox bindings on a single row (keeps your current behavior) */
+  .vega-bindings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+    justify-content: center;        /* centers the bindings row under the chart */
+  }
+
+  .vega-bindings .vega-bind {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Optional: improve perceived centering by preventing huge empty right space
+     when the chart is narrower than the container */
+  .vega-embed details,
+  .vega-embed summary {
+    align-self: flex-end;
+  }
+</style>
+
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}, "axis": {"labelFontSize": 13, "titleFontSize": 14}}, "data": {"name": "data-1089f668a9451e777a9f32d0b69cc121"}, "mark": {"type": "line", "color": "orange", "strokeWidth": 3}, "encoding": {"x": {"field": "Date", "type": "temporal"}, "y": {"field": "Overall", "scale": {"domainMax": 11, "domainMin": 2.5}, "title": "Unemployment Rate (%)", "type": "quantitative"}}, "height": 500, "params": [{"name": "min_year", "bind": {"input": "range", "max": 2025, "min": 2010, "name": "Starting Year: ", "step": 1}, "value": 2015}], "title": {"text": "Overall U.S. Unemployment Rate Over Time", "fontSize": 20}, "transform": [{"filter": "year(datum.Date) >= min_year"}], "width": 700, "$schema": "https://vega.github.io/schema/vega-lite/v5.8.0.json", "datasets": {"data-1089f668a9451e777a9f32d0b69cc121": [{"Date": "2010-01-01T00:00:00", "Overall": 9.8, "UnemploymentLevel": 15046, "EmploymentLevel": 138438, "Grads25+": 4.9, "HS25+": 10.2, "Age16-19": 26.1, "Overall20+": 9.05}, {"Date": "2010-07-01T00:00:00", "Overall": 9.4, "UnemploymentLevel": 14512, "EmploymentLevel": 139179, "Grads25+": 4.5, "HS25+": 10.0, "Age16-19": 25.9, "Overall20+": 8.75}, {"Date": "2011-01-01T00:00:00", "Overall": 9.1, "UnemploymentLevel": 14013, "EmploymentLevel": 139250, "Grads25+": 4.3, "HS25+": 9.5, "Age16-19": 25.7, "Overall20+": 8.45}, {"Date": "2011-07-01T00:00:00", "Overall": 9.0, "UnemploymentLevel": 13763, "EmploymentLevel": 139524, "Grads25+": 4.2, "HS25+": 9.1, "Age16-19": 24.7, "Overall20+": 8.350000000000001}, {"Date": "2012-01-01T00:00:00", "Overall": 8.3, "UnemploymentLevel": 12797, "EmploymentLevel": 141584, "Grads25+": 4.3, "HS25+": 8.5, "Age16-19": 23.6, "Overall20+": 7.65}, {"Date": "2012-07-01T00:00:00", "Overall": 8.2, "UnemploymentLevel": 12656, "EmploymentLevel": 142292, "Grads25+": 4.1, "HS25+": 8.5, "Age16-19": 23.6, "Overall20+": 7.550000000000001}, {"Date": "2013-01-01T00:00:00", "Overall": 8.0, "UnemploymentLevel": 12471, "EmploymentLevel": 143292, "Grads25+": 3.8, "HS25+": 8.1, "Age16-19": 23.7, "Overall20+": 7.35}, {"Date": "2013-07-01T00:00:00", "Overall": 7.3, "UnemploymentLevel": 11335, "EmploymentLevel": 144264, "Grads25+": 3.8, "HS25+": 7.5, "Age16-19": 23.3, "Overall20+": 6.65}, {"Date": "2014-01-01T00:00:00", "Overall": 6.6, "UnemploymentLevel": 10202, "EmploymentLevel": 145150, "Grads25+": 3.3, "HS25+": 6.5, "Age16-19": 20.4, "Overall20+": 6.0}, {"Date": "2014-07-01T00:00:00", "Overall": 6.2, "UnemploymentLevel": 9608, "EmploymentLevel": 146399, "Grads25+": 3.1, "HS25+": 6.1, "Age16-19": 20.3, "Overall20+": 5.65}, {"Date": "2015-01-01T00:00:00", "Overall": 5.7, "UnemploymentLevel": 8885, "EmploymentLevel": 148145, "Grads25+": 2.8, "HS25+": 5.4, "Age16-19": 18.5, "Overall20+": 5.15}, {"Date": "2015-07-01T00:00:00", "Overall": 5.2, "UnemploymentLevel": 8167, "EmploymentLevel": 148830, "Grads25+": 2.5, "HS25+": 5.5, "Age16-19": 16.4, "Overall20+": 4.8}, {"Date": "2016-01-01T00:00:00", "Overall": 4.8, "UnemploymentLevel": 7627, "EmploymentLevel": 150653, "Grads25+": 2.5, "HS25+": 5.1, "Age16-19": 15.9, "Overall20+": 4.4}, {"Date": "2016-07-01T00:00:00", "Overall": 4.8, "UnemploymentLevel": 7641, "EmploymentLevel": 151554, "Grads25+": 2.4, "HS25+": 5.1, "Age16-19": 15.2, "Overall20+": 4.4}, {"Date": "2017-01-01T00:00:00", "Overall": 4.7, "UnemploymentLevel": 7468, "EmploymentLevel": 152152, "Grads25+": 2.5, "HS25+": 5.2, "Age16-19": 14.6, "Overall20+": 4.3}, {"Date": "2017-07-01T00:00:00", "Overall": 4.3, "UnemploymentLevel": 6892, "EmploymentLevel": 153569, "Grads25+": 2.3, "HS25+": 4.5, "Age16-19": 13.2, "Overall20+": 3.95}, {"Date": "2018-01-01T00:00:00", "Overall": 4.0, "UnemploymentLevel": 6489, "EmploymentLevel": 154425, "Grads25+": 2.1, "HS25+": 4.5, "Age16-19": 13.8, "Overall20+": 3.65}, {"Date": "2018-07-01T00:00:00", "Overall": 3.8, "UnemploymentLevel": 6195, "EmploymentLevel": 156146, "Grads25+": 2.2, "HS25+": 4.1, "Age16-19": 12.9, "Overall20+": 3.5}, {"Date": "2019-01-01T00:00:00", "Overall": 4.0, "UnemploymentLevel": 6475, "EmploymentLevel": 156487, "Grads25+": 2.4, "HS25+": 3.8, "Age16-19": 13.2, "Overall20+": 3.6}, {"Date": "2019-07-01T00:00:00", "Overall": 3.7, "UnemploymentLevel": 6061, "EmploymentLevel": 157529, "Grads25+": 2.2, "HS25+": 3.6, "Age16-19": 12.6, "Overall20+": 3.3499999999999996}, {"Date": "2020-01-01T00:00:00", "Overall": 3.6, "UnemploymentLevel": 5869, "EmploymentLevel": 158508, "Grads25+": 1.9, "HS25+": 3.9, "Age16-19": 12.5, "Overall20+": 3.25}, {"Date": "2020-07-01T00:00:00", "Overall": 10.2, "UnemploymentLevel": 16352, "EmploymentLevel": 143779, "Grads25+": 6.7, "HS25+": 10.7, "Age16-19": 19.2, "Overall20+": 9.95}, {"Date": "2021-01-01T00:00:00", "Overall": 6.4, "UnemploymentLevel": 10236, "EmploymentLevel": 149852, "Grads25+": 4.0, "HS25+": 7.0, "Age16-19": 15.0, "Overall20+": 6.05}, {"Date": "2021-07-01T00:00:00", "Overall": 5.4, "UnemploymentLevel": 8731, "EmploymentLevel": 152773, "Grads25+": 3.1, "HS25+": 6.2, "Age16-19": 10.5, "Overall20+": 5.2}, {"Date": "2022-01-01T00:00:00", "Overall": 4.0, "UnemploymentLevel": 6512, "EmploymentLevel": 157115, "Grads25+": 2.3, "HS25+": 4.5, "Age16-19": 11.1, "Overall20+": 3.7}, {"Date": "2022-07-01T00:00:00", "Overall": 3.5, "UnemploymentLevel": 5768, "EmploymentLevel": 158258, "Grads25+": 2.0, "HS25+": 3.6, "Age16-19": 11.3, "Overall20+": 3.2}, {"Date": "2023-01-01T00:00:00", "Overall": 3.5, "UnemploymentLevel": 5747, "EmploymentLevel": 160217, "Grads25+": 2.0, "HS25+": 3.7, "Age16-19": 10.4, "Overall20+": 3.1500000000000004}, {"Date": "2023-07-01T00:00:00", "Overall": 3.5, "UnemploymentLevel": 5920, "EmploymentLevel": 161183, "Grads25+": 2.0, "HS25+": 3.3, "Age16-19": 11.4, "Overall20+": 3.25}, {"Date": "2024-01-01T00:00:00", "Overall": 3.7, "UnemploymentLevel": 6149, "EmploymentLevel": 161190, "Grads25+": 2.1, "HS25+": 4.3, "Age16-19": 10.6, "Overall20+": 3.4000000000000004}, {"Date": "2024-07-01T00:00:00", "Overall": 4.2, "UnemploymentLevel": 7097, "EmploymentLevel": 161219, "Grads25+": 2.3, "HS25+": 4.6, "Age16-19": 12.6, "Overall20+": 3.9}, {"Date": "2025-01-01T00:00:00", "Overall": 4.0, "UnemploymentLevel": 6849, "EmploymentLevel": 163895, "Grads25+": 2.3, "HS25+": 4.5, "Age16-19": 11.8, "Overall20+": 3.7}, {"Date": "2025-07-01T00:00:00", "Overall": 4.2, "UnemploymentLevel": 7236, "EmploymentLevel": 163106, "Grads25+": 2.7, "HS25+": 4.4, "Age16-19": 15.2, "Overall20+": 3.85}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

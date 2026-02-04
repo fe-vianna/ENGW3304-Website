@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DS4200 Felipe Vianna</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <h1 class="site-title">Graduating With a Job - Analyzing the Current State of the Job Market</h1>
+
+        <nav class="tab-nav" aria-label="Main sections">
+          <button class="tab-button active" data-tab="intro" aria-selected="true">
+            Intro
+          </button>
+          <button class="tab-button" data-tab="analysis" aria-selected="false">
+            Analysis
+          </button>
+          <button class="tab-button" data-tab="conclusion" aria-selected="false">
+            Conclusion
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- INTRO TAB -->
+      <section id="intro" class="tab-panel active" role="tabpanel">
+        <div class="card">
+          <h2 class="section-title2">Introduction</h2>
+          <p class="text">
+            While it would not be an exaggeration to say graduating with a job has always been a worry for most
+            college students, recent times have many people feeling very uneasy. News outlets, social media
+            and word of mouth are painting a grim picture of what finding employment after college looks like.
+            This begs the question: Has anything actually changed? We know that the short answer is, of course, yes,
+            as the introduction of generative AI into our work and daily lives has shaken up the way we approach
+            much of what we do. Although some seem certain that this has led to a noticeable decrease
+            in junior-level job openings, which feature repetitive tasks that could be automated, researchers
+            have found conflicting results. It is also worth mentioning that large language models
+            are far from being the only source of shifts and disruptions in the job market. So, this study
+            looks to discern whether things have been blown out of proportion and people are overreacting, or if the college 
+            graduate job market has really taken a turn for the worse. 
+          </p>
+        </br>
+          <p class="text">
+            In order to look into this matter, data was obtained from the US Bureau of Labor Statistics and
+            from the ADP National Employment Report databases. Through the use of these databases, a wide array of
+            relevant features become available, concerning employment information both in a macro point of view, as
+            well as in a more individualistic sense. The latter includes but is not limited to data about age and education,
+            both of which are a center piece of the focus of this investigation. The analysis tab (in fact, the whole website) is meant to be explored 
+            in a linear fashion, as each text block and visualization build on the previous one and form a logical train of thought, all the way from 
+            start to finish.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title2">Data</h2>
+           <div class="data-grid">
+    <div class="data-box">
+      <h3 class="data-title">US Bureau of Labor Statistics</h3>
+      <p class="text">
+        This data source contains hundreds of thousands of rows worth of data, covering all types of features, and spanning many years back. To fit the dataset size constraint,
+        this data was cleaned and filtered down to 8475 rows. For this study, the following features were used:
+      </p>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Date</td>
+      <td>Observation date</td>
+    </tr>
+    <tr>
+      <td>EmploymentLevel</td>
+      <td>National Employment Level</td>
+    </tr>
+    <tr>
+      <td>UnemploymentLevel</td>
+      <td>National Unemployment Level</td>
+    </tr>
+    <tr>
+      <td>UnemploymentRate</td>
+      <td>National Unemployment Rate</td>
+    </tr>
+    <tr>
+      <td>UnemploymentGrads25&Over</td>
+      <td>Unemployment Rate for College Graduates 25 or Older</td>
+    </tr>
+    <tr>
+      <td>UnemploymentHighSchoolGrads25&Over</td>
+      <td>Unemployment Rate for High-School-Only Graduates 25 or Older</td>
+    </tr>
+    <tr>
+      <td>UnemploymentRate16-19</td>
+      <td>Unemployment Rate for People Aged 16 through 19</td>
+    </tr>
+    <tr>
+      <td>UnemploymentRate20&Over</td>
+      <td>Unemployment Rate for People Aged 20 or Older</td>
+    </tr>
+  </tbody>
+</table>
+<p class="text source-link">
+  Source: 
+  <a href="https://www.bls.gov/data/tools.htm" target="_blank" rel="noopener noreferrer">
+    U.S. Bureau of Labor Statistics Database
+  </a>
+</p>
+    </div>
+
+    <div class="data-box">
+      <h3 class="data-title">ADP National Employment Report</h3>
+      <p class="text">
+        The ADP-NER also provides valuable data through their high-frequency reports. These focus more on establishment level
+         employment information, and also have years worth of data that had to be cleaned to fit the dataset size constraint.
+         After much cleaning and filtering, the dataset was brought down to the low value of 32 rows. For this study, the 
+         following features were used:
+
+      </p>
+      <table class="data-table">
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Date</td>
+      <td>Observation date</td>
+    </tr>
+    <tr>
+      <td>Industry NER_SA</td>
+      <td>Industry-Specific Seasonally Adjusted Employment Report</td>
+    </tr>
+    <tr>
+      <td>Census Division NER_SA</td>
+      <td>Seasonally Adjusted Employment Report per US Region</td>
+    </tr>
+    <tr>
+      <td>Establishment Size NER_SA</td>
+      <td>Seasonally Adjusted Employment Report by Company Size</td>
+    </tr>
+    <tr>
+      <td>National NER_SA</td>
+      <td>National Seasonally Adjusted Employment Report</td>
+    </tr>
+  </tbody>
+</table>
+<p class="text source-link">
+  Source: 
+  <a href="https://adpemploymentreport.com/" target="_blank" rel="noopener noreferrer">
+    ADP National Employment Report
+  </a>
+</p>
+    </div>
+  </div>
+      </section>
+
+
+
+
+      <!-- ANALYSIS TAB -->
+      <section id="analysis" class="tab-panel" role="tabpanel">
+        <div class="card">
+          <h2 class="section-title">Setting the scene</h2>
+          <p class="text">
+            Before getting to the fine details to try and answer our center question, it is useful to understand the
+            bigger picture beforehand.
+          </p>
+        </div>
+          <div class="card viz-card viz-card-full">
+  
+  <div class="viz-embed">
+    <iframe
+      src="./vis1.html"
+      class="viz-iframe"
+      title="Visualization 1 (Altair)"
+    ></iframe>
+  </div>
+
+  <p class="text">
+    This visualization shows two clear trends: The first can be observed from 2010 to early 2020, when there was a steady and considerable decrease 
+    in the overall unemployment, going from a little under 10% to just below 4%. The second trend occurs between 2020 and 2022, as a sharp spike in
+    unemployment takes rates to a 10-year high of a little over 10% in mid 2020. This observation is easily explained by the lockdown measures
+    used to combat the COVID-19 pandemic, which led to job cuts in many sectors for a wide range of reasons. It is in the period after that that we
+    are most interested in for this study, however. While unemployment rates stayed stable right after the pandemic spike, at around 3.5% from mid 2022
+    up to mid 2023, they have since gone up to a little over 4%. The short sample size doesn't allow for this to be defined as a trend yet, as this 
+    could simply be a normal fluctuation. However, this increase puts rates back to where they were in 2017 / early 2018, erasing about 2 years worth
+    of progress in lowering unemployment. (This plot was made with Altair.)
+  </p>
+</div>
+
+<div class="card">
+          <h2 class="section-title">The Job Market for College Graduates</h2>
+          <p class="text">
+            While the preliminary analysis shows that the overall unemployment scenario isn't all bad, there is potentially a worsening trend. However,
+            it is doubtful whether that small increase in rates could warrant such a negative sentiment among applicants. So, with this newfound context,
+            the next step is to narrow down and analyze current data that specifically considers age and education groups relevant to our cental question.
+          </p>
+        </div>
+
+        
+          <div class="card viz-card viz-card-full">
+  <div class="viz-embed">
+    <div id="vis2"></div>
+  </div>
+  <p class="text">
+    This visualization divides current unemployment rates by the groups relevant to this study:
+    Overall unemployment rates from ages 20 or older, rates for those who only concluded high school and are 25 or older, and rates for college graduates
+    25 or older. The reason why not all columns have the same age threshold is that these were the groups made available by the US Bureau of Labor Statistics,
+    but the small size of the gap still allows for a meaningful comparison and analysis. So, as seen from the chart, the three featured groups each stand in
+    a different context. The first group, which shows the highest unemployment rate is that of people whose highest education level is a high school diploma,
+    sitting even above the overall US unemployment rate. This could very well attest to the hypothesis that jobs are gradually becoming more specialized, and
+    subsequently employers are looking for employees with higher education. The middle bar, encompassing everyone who is 20 or older, sits slightly under the
+    overall unemployment line, implicitly showing that the unemployment rate for people in the 16-19 age range must be above the national overall rate. This, in turn,
+    is not very surprising, as it makes sense that kids looking for jobs would have a harder time than adults, who have more education and experience. 
+    Lastly, the third bar shows the point we are the most interested in for this analysis. And, as good news to graduates and college students alike,
+    the unemployment rate for this group is much lower than in the other groups, sitting at approximately 2.7%, well under the overall rate of roughly 4.2%.
+    So, if unemployment for college graduates is low relative to other groups, is the negative sentiment based on nothing other than speculation? (This plot was made with D3)
+
+  </p>
+</div>
+
+
+<div class="card">
+          <h2 class="section-title">Investigating Other Fronts</h2>
+          <p class="text">
+            While the null hypothesis, that the negative sentiment is purely speculative, has become more likely in light of the data analyzed thus far,
+            there are other factors that might be influencing unemployment rates that still haven't been looked at, such as industry-specific spikes in unemployment,
+            or regional trends across the country.
+          </p>
+        </div>
+          <div class="card viz-card viz-card-full">
+  
+  <div class="viz-embed">
+    <iframe
+      src="./vis3.html"
+      class="viz-iframe"
+      title="Visualization 3 (Altair)"
+    ></iframe>
+  </div>
+
+  <p class="text">
+    This plot displays employment levels for each industry as per the National Employment Report over the years. The first observable trend is that
+    employment levels across all industries have either stayed the same, or grown over the years, with the exception of the pandemic drop. And, at that,
+    there is a considerable number of industries whose employment levels during the lockdown period were barely affected relative to other industries that
+    faced harsher drops. Such industries that were affected the least include natural resources and mining, information, and other services.
+    On the other hand, the industries that were affected the most by the pandemic were trade, transportation and utilities, and leisure
+    and hospitality. Given the context of everyone being locked inside their houses, it is not difficult to imagine why these two industries underperformed
+    and had to lower employment levels to cut costs and stay in business. However, as a whole, not a single industry had a significant decrease in employment
+    level since the lockdown period, with several having even surpassed their pre-pandemic employment levels. (This plot was made with Altair.)
+  </p>
+</div>
+
+<div class="card">
+          <h2 class="section-title">Analyzing Regional Trends</h2>
+          <p class="text">
+            As education levels and industry employment levels don't show anything out of the ordinary, the next step in the investigation is to look for
+            any trends in spatial data of employment levels across the US. In an effort to effectively display meaningful sustained trends in 
+            employment levels across the country, the following choropleth map highlights the change in employment over a longer time horizon.
+          </p>
+        </div>
+          <div class="card viz-card viz-card-full">
+  
+  <div class="viz-embed">
+    <iframe
+      src="./vis4.html"
+      class="viz-iframe"
+      title="Visualization 3 (Altair)"
+    ></iframe>
+  </div>
+
+  <p class="text">
+    The above map highlights regional increases in employment in green, and decreases in red. However, as is immediately visible in the plot, all areas
+    show an increase in employment levels from 2018 to 2025. This marks an impressive improving trend in the entire country, spanning over at least 8 years,
+    from 2018 to 2025. However, not all regions show the same improvement. The largest growth in employment levels by far happened in the South Atlantic
+    division, followed by the West South Central division. On the other hand, the divisions with the smallest increase in employment were New England, followed
+    by West North Central. (This plot was made with Altair.)
+  </p>
+</div>
+
+      </section>
+
+      <!-- CONCLUSION TAB -->
+      <section id="conclusion" class="tab-panel" role="tabpanel">
+        <div class="card">
+          <h2 class="section-title2">Conclusion</h2>
+          <p class="text">
+            After a thorough analysis of unemployment trends through a variety of features, this analysis ended up with the exact opposite results
+            of what was expected in the beginning. While looking for possible reasons to justify the negative sentiment around getting a job after 
+            graduation and trying to get a definitive answer on a topic that researchers seem so conflicted on, the final verdict was actually quite optimistic.
+            According to this study, research that says that there is no reason to worry (for now) is correct. Even though overall unemployment
+            rates have drifted upwards, that appears to be the result of normal fluctuation, as industry-specific employment levels are looking good,
+            unemployment rates for college graduates are lower than other comparable groups, and individual regions all show positive long-term trends.
+          </p>
+        </br>
+        <p class="text">
+          So, considering the data points to a current scenario that allows for optimism, it is quite interesting to see the degree of polarity among 
+          researchers when it comes to the job market. The best way to explain this boils down to growth expectations of generative AI use in companies, 
+          and the degree to which employees can be substituted and their tasks automated. Naturally, this topic brings a lot of uncertainty when it comes
+          to the future, as the speed of models' improvement has proven itself unprecedented. With so many different types of signals that can be used to
+          make predictions about the future of ChatGPT and other LLMs, a plethora of different analyses and conclusions can arise, leading some to say
+          there is no reason to worry, while others claim the end of jobs as we know them is coming. So, with such polarization and several headlines
+          claiming that junior-level roles are going to be replaced by bots, it becomes understandable why the sentiment around the job market has come to
+           be negative, especially among fresh graduates and those soon to be. For those who read reports about such job market and AI predictions,
+           the best idea is to understand what signal is being used to avoid being misled by data they don't understand. But, as found throughout 
+           this study, fresh graduates (and most people, for that matter) will most likely be just fine.
+        </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span class="footer-text">DS4200 Project · Felipe Vianna</span>
+    </footer>
+  </div>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="D3.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
+

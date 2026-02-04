@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data & Sources</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =========================
+       TOP NAV
+  ========================== -->
+  <header class="topbar">
+    <div class="topbarInner">
+      <a class="brand" href="index.html">
+        <span class="brandTitle">Graduating With a Job</span>
+        <span class="brandSub">ENGW3304 · Felipe Vianna</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a class="active" href="info.html">Data &amp; Sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================
+       CONTENT 
+  ========================== -->
+  <main class="page">
+    <section class="section">
+      <div class="sectionInner">
+
+        <div class="data-grid">
+
+          <div class="data-box">
+            <h3 class="data-title">US Bureau of Labor Statistics</h3>
+            <p class="text">
+              This data source contains hundreds of thousands of rows worth of data, covering all types of features, and spanning many years back. To fit the dataset size constraint,
+              this data was cleaned and filtered down to 8475 rows. For this study, the following features were used:
+            </p>
+
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Date</td>
+                  <td>Observation date</td>
+                </tr>
+                <tr>
+                  <td>EmploymentLevel</td>
+                  <td>National Employment Level</td>
+                </tr>
+                <tr>
+                  <td>UnemploymentLevel</td>
+                  <td>National Unemployment Level</td>
+                </tr>
+                <tr>
+                  <td>UnemploymentRate</td>
+                  <td>National Unemployment Rate</td>
+                </tr>
+                <tr>
+                  <td>UnemploymentGrads25&Over</td>
+                  <td>Unemployment Rate for College Graduates 25 or Older</td>
+                </tr>
+                <tr>
+                  <td>UnemploymentHighSchoolGrads25&Over</td>
+                  <td>Unemployment Rate for High-School-Only Graduates 25 or Older</td>
+                </tr>
+                <tr>
+                  <td>UnemploymentRate16-19</td>
+                  <td>Unemployment Rate for People Aged 16 through 19</td>
+                </tr>
+                <tr>
+                  <td>UnemploymentRate20&Over</td>
+                  <td>Unemployment Rate for People Aged 20 or Older</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p class="text source-link">
+              Source:
+              <a href="https://www.bls.gov/data/tools.htm" target="_blank" rel="noopener noreferrer">
+                U.S. Bureau of Labor Statistics Database
+              </a>
+            </p>
+          </div>
+
+          <div class="data-box">
+            <h3 class="data-title">ADP National Employment Report</h3>
+            <p class="text">
+              The ADP-NER also provides valuable data through their high-frequency reports. These focus more on establishment level
+              employment information, and also have years worth of data that had to be cleaned to fit the dataset size constraint.
+              After much cleaning and filtering, the dataset was brought down to the low value of 32 rows. For this study, the
+              following features were used:
+            </p>
+
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Date</td>
+                  <td>Observation date</td>
+                </tr>
+                <tr>
+                  <td>Industry NER_SA</td>
+                  <td>Industry-Specific Seasonally Adjusted Employment Report</td>
+                </tr>
+                <tr>
+                  <td>Census Division NER_SA</td>
+                  <td>Seasonally Adjusted Employment Report per US Region</td>
+                </tr>
+                <tr>
+                  <td>Establishment Size NER_SA</td>
+                  <td>Seasonally Adjusted Employment Report by Company Size</td>
+                </tr>
+                <tr>
+                  <td>National NER_SA</td>
+                  <td>National Seasonally Adjusted Employment Report</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p class="text source-link">
+              Source:
+              <a href="https://adpemploymentreport.com/" target="_blank" rel="noopener noreferrer">
+                ADP National Employment Report
+              </a>
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
